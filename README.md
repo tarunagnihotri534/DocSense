@@ -229,4 +229,4 @@ Feel free to fork the repository, open issues, or submit pull requests for any f
 
 ## 8. License & Authors
 
-Created by **DocSense Team** for document understanding and automated invoice/receipt data entry.
+Created by **tarunagnihotri534** for document understanding and automated invoice/receipt data entry.

@@ -13,7 +13,9 @@ import {
   Settings,
   User,
   FlaskConical,
+  Sparkles,
 } from "lucide-react";
+import HuggingFaceConfigModal from "./HuggingFaceConfigModal";
 
 const NAV_ITEMS = [
   { href: "/app", label: "Extract", icon: UploadCloud, exact: true },
@@ -24,7 +26,9 @@ export default function AppNav() {
   const pathname = usePathname();
   const { data: session } = useSession();
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [hfModalOpen, setHfModalOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+
 
   const isMock = !session;
   const displayName = session?.user?.name ?? session?.user?.email ?? "Demo User";
@@ -77,12 +81,24 @@ export default function AppNav() {
         })}
       </nav>
 
+      {/* Hugging Face Model Badge */}
+      <button
+        onClick={() => setHfModalOpen(true)}
+        className="hidden sm:inline-flex items-center gap-1.5 bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 text-xs font-semibold px-3 py-1 rounded-full transition-colors"
+      >
+        <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+        <span>HF: <span className="font-mono font-bold">xSjx/donut-receipts-final</span></span>
+      </button>
+
       {/* Mock badge */}
       {isMock && (
-        <span className="hidden sm:inline-flex items-center gap-1 bg-amber-100 text-amber-700 text-xs font-semibold px-2.5 py-1 rounded-full">
+        <span className="hidden md:inline-flex items-center gap-1 bg-slate-100 text-slate-700 text-xs font-semibold px-2.5 py-1 rounded-full">
           <FlaskConical className="w-3 h-3" /> Demo mode
         </span>
       )}
+
+      <HuggingFaceConfigModal isOpen={hfModalOpen} onClose={() => setHfModalOpen(false)} />
+
 
       {/* User avatar / dropdown */}
       <div className="ml-auto relative" ref={dropdownRef}>
